@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mitchell Rust - Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .resume-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 50px 60px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .header-left {
+            flex: 1;
+        }
+
+        .header-left h1 {
+            font-size: 42px;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #2196F3;
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .contact-info a {
+            color: #666;
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            color: #2196F3;
+        }
+
+        .profile-photo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            flex-shrink: 0;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .job-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .company {
+            color: #2196F3;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .company a {
+            color: #2196F3;
+            text-decoration: none;
+        }
+
+        .company a:hover {
+            text-decoration: underline;
+        }
+
+        .job-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .job-description {
+            margin-bottom: 20px;
+        }
+
+        .job-description ul {
+            margin-left: 20px;
+        }
+
+        .job-description li {
+            margin-bottom: 7px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .job-description strong {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .summary-text {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        .education-item h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+
+        .education-item .company {
+            margin-bottom: 5px;
+        }
+
+        .education-item .job-meta {
+            margin-bottom: 0;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            padding: 6px 12px;
+            background: #f5f5f5;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #333;
+            white-space: nowrap;
+        }
+
+        .interests-list {
+            list-style: none;
+        }
+
+        .interests-list li {
+            padding: 8px 0;
+            font-size: 13px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .interest-icon {
+            color: #2196F3;
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .resume-container {
+                padding: 30px 25px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .header-left {
+                margin-bottom: 20px;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .left-column {
+                order: 2;
+            }
+
+            .right-column {
+                order: 1;
+            }
+
+            .contact-info {
+                justify-content: center;
+            }
+        }
+
+        /* Print styles for single-page PDF */
+        @page {
+            size: letter; /* or A4 */
+            margin: 0.5in;
+        }
+
+        @media print {
+            html, body {
+                width: 8.5in;
+                height: 11in;
+                margin: 0;
+                padding: 0;
+                background: white;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            body {
+                padding: 0;
+            }
+
+            .resume-container {
+                max-width: 100%;
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0.4in 0.6in;
+                box-shadow: none;
+            }
+
+            /* Tighter spacing for print */
+            .header {
+                margin-bottom: 15px;
+            }
+
+            .header-left h1 {
+                font-size: 36px;
+                line-height: 1;
+            }
+
+            .subtitle {
+                font-size: 16px;
+                margin-bottom: 0px;
+            }
+
+            .contact-info {
+                gap: 20px;
+                font-size: 12px;
+            }
+
+            .profile-photo {
+                width: 100px;
+                height: 100px;
+            }
+
+            .content-grid {
+                grid-template-columns: 5fr 2fr;
+                gap: 20px;
+            }
+
+            .section {
+                margin-bottom: 18px;
+            }
+
+            .section-title {
+                font-size: 11px;
+                margin-bottom: 5px;
+                padding-bottom: 0px;
+            }
+
+            .job-title {
+                font-size: 14px;
+                margin-bottom: 0px;
+            }
+
+            .company-container {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 5px;
+            }
+
+            .company {
+                font-size: 13px;
+                margin-bottom: 0px;
+            }
+
+            .job-meta {
+                font-size: 11px;
+                margin-bottom: 0px;
+                gap: 15px;
+            }
+
+            .job-description {
+                margin-bottom: 15px;
+            }
+
+            .job-description li {
+                margin-bottom: 2px;
+                font-size: 11px;
+                line-height: 1.2;
+            }
+
+            .summary-text {
+                font-size: 11px;
+                line-height: 1.4;
+            }
+
+            .education-item h3 {
+                font-size: 13px;
+            }
+
+            .education-item .company {
+                font-size: 12px;
+            }
+
+            .skill-tag {
+                padding: 5px 10px;
+                font-size: 10.5px;
+                gap: 6px;
+            }
+
+            .skills-grid {
+                gap: 6px;
+            }
+
+            .interests-list li {
+                padding: 6px 0;
+                font-size: 11.5px;
+            }
+
+            .interest-icon {
+                font-size: 14px;
+            }
+
+            /* Ensure links show properly in PDF */
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+
+            .company a {
+                color: #2196F3;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <h1>MITCHELL RUST</h1>
+                <div class="subtitle">Senior Software Engineer at Simplot Company</div>
+                <div class="contact-info">
+                    <span>📞 (208) 610-6067</span>
+                    <a href="mailto:mitchellrust@gmail.com">✉ mitchellrust@gmail.com</a>
+                    <span>📍 Thousand Oaks, CA</span>
+                </div>
+                <div class="contact-info">
+                    <a href="https://www.linkedin.com/in/mitchellrust" target="_blank">🔗 linkedin.com/in/mitchellrust</a>
+                    <a href="https://mitchellrust.com" target="_blank">💻 mitchellrust.com</a>
+                    <a href="https://github.com/mitchellrust" target="_blank">💻 github.com/mitchellrust</a>
+                </div>
+            </div>
+            <div class="profile-photo">
+                <img src="about_pic.jpg" alt="Mitchell Rust Headshot" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+            <!-- Left Column -->
+            <div class="left-column">
+                <!-- Experience -->
+                <div class="section">
+                    <div class="section-title">EXPERIENCE</div>
+
+                    <!-- Job 1 -->
+                    <div class="job-description">
+                        <div class="job-title">Software Engineer III, Platform Architect</div>
+                        <div class="company-container">
+                            <div class="company"><a href="#">Simplot Company</a></div>
+                            <div class="job-meta">
+                                <span>📅 01/2026 - Present</span>
+                                <span>📍 Boise, ID</span>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>Establishing enterprise-level <strong>architecture</strong> and <strong>system design</strong> for central data integration, modeling, and governance tools, integrating with <strong>Azure Databricks</strong> lakeouse for <strong>AI and machine learning workloads</strong>, feeding enterprise analytics that impact the bottom line.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Job 2 -->
+                    <div class="job-description">
+                        <div class="job-title">Software Engineering Manager, Technical</div>
+                        <div class="company-container">
+                            <div class="company"><a href="#">Simplot Company</a></div>
+                            <div class="job-meta">
+                                <span>📅 05/2024 - 01/2026</span>
+                                <span>📍 Boise, ID</span>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>Led a team of <strong>8 engineers</strong> through the successful delivery of key business projects for internal applications, supporting finance, HR, and ERP implementations globally.</li>
+                            <li>Operated as a <strong>lead developer</strong> when needed to assist engineering in high visibility deliverables, ensuring timely execution and emphasizing quality of output.</li>
+                            <li>Continued to provide <strong>technical leadership</strong> on architecture and design solutions through regular feedback cycles, asynchronous communication channels, and <strong>peer code reviews</strong>, providing space for engineers to explore while minimizing one-off solutions.</li>
+                            <li>Partnered with internal teams to <strong>understand their needs and priorities</strong>, paying close attention to balancing <strong>speed of delivery</strong> with <strong>quality and supportable long-term solutions</strong>, refining a "product sense" for designs.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Job 3 -->
+                    <div class="job-description">
+                        <div class="job-title">Software Engineer III</div>
+                        <div class="company-container">
+                            <div class="company"><a href="#">Simplot Company</a></div>
+                            <div class="job-meta">
+                                <span>📅 06/2022 - 05/2024</span>
+                                <span>📍 Boise, ID</span>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>Owned end-to-end delivery and support of <strong>over 20 microservice applications</strong> to bring <strong>RESTful HTTP</strong> and <strong>event-driven</strong> capabilities to in-house and vendor enterprise applications, heavily leveraging <strong>Azure Durable Functions</strong> and <strong>CosmosDB</strong> for <strong>scalability and performance</strong> among <strong>distributed systems</strong>.</li>
+                            <li>Led the design and delivery of multiple enterprise-scale integration projects, including a successful Central Finance implementation handling <strong>100,000+ transactions daily</strong> across <strong>9 different financial systems</strong>, to consolidate financial reporting and analytics.</li>
+                            <li>Led <strong>data modeling</strong> and <strong>RESTful resource design</strong> to <strong>decouple applications</strong> and ensure consistent presentation of data, no matter what may be changing under the hood.</li>
+                            <li>Performed deep analysis of application metrics to identify performance bottlenecks and find measurable cost savings of <strong>$1,000's per month</strong>.</li>
+                            <li>Contributed to <strong>debtless Everything-As-Code</strong> for <strong>Microsoft Azure</strong> and <strong>OpenShift</strong> platforms, leveraging <strong>Terraform for IAC</strong>.</li>
+                            <li>Served as a technical consultant across IT, guiding best practices around <strong>cloud architecture</strong>, tying cloud resources to on-premise networks, actionable <strong>monitoring and alerting</strong>, and durable processing of high value data.</li>
+                            <li>Participated in on-call support, rapidly ramping on unfamiliar systems to diagnose and resolve production issues quickly, and facilitated <strong>blameless post-mortems</strong> to establish remediation paths and alleviate future issues, all while <strong>mentoring peer engineers</strong>.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Job 4 -->
+                    <div class="job-description">
+                        <div class="job-title">Integration Platform Software Engineer</div>
+                        <div class="company-container">
+                            <div class="company"><a href="#">Simplot Company</a></div>
+                            <div class="job-meta">
+                                <span>📅 04/2021 - 06/2022</span>
+                                <span>📍 Boise, ID</span>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>Developed a centralized integration service to streamline access to normalized ERP data for key business objects such as customers, invoices, and other master and transactional data.</li>
+                            <li>Built core <strong>HTTP service APIs</strong> and leveraged <strong>Azure Event Hub</strong> and <strong>Service Bus</strong> queues to publish systems to integrate data in a variety of ways.</li>
+                            <li>Integrated <strong>serverless functions</strong> with on-premise databases to automate workflows that made new data available in realtime as it was changing.</li>
+                            <li>Collaborated with cross-functional teams to enhance data accessibility and improve operational efficiency, understanding key pain points of legacy flat-file drops and what functionality they wanted to see.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="right-column">
+                <!-- Summary -->
+                <div class="section">
+                    <div class="section-title">SUMMARY</div>
+                    <p class="summary-text">
+                        Seasoned software engineer always looking to learn, with <strong>5 years experience</strong> building <strong>cloud-native, event-driven distributed systems</strong> in the Microsoft stack. Strong background in enterprise integrations, system design, and <strong>extreme ownership of work end-to-end</strong>. Experienced technical leader with a passion for resilient backend systems, and inspiring frontend design.
+                    </p>
+                </div>
+
+                <!-- Skills -->
+                <div class="section">
+                    <div class="section-title">SKILLS</div>
+                    <div class="skills-grid">
+                        <span class="skill-tag">C#</span>
+                        <span class="skill-tag">.NET</span>
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Next.js</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">RESTful Design</span>
+                        <span class="skill-tag">Infrastructure as Code (Terraform)</span>
+                        <span class="skill-tag">Azure / Cloud-Native</span>
+                        <span class="skill-tag">Event-Driven Systems</span>
+                        <span class="skill-tag">Agile</span>
+                    </div>
+                </div>
+
+                <!-- Interests -->
+                <div class="section">
+                    <div class="section-title">INTERESTS</div>
+                    <ul class="interests-list">
+                        <li>
+                            <span class="interest-icon">💎</span>
+                            Continuous Learning
+                        </li>
+                        <li>
+                            <span class="interest-icon">💎</span>
+                            AI-Enabled Development
+                        </li>
+                        <li>
+                            <span class="interest-icon">💎</span>
+                            Exploring New Technologies
+                        </li>
+                        <li>
+                            <span class="interest-icon">💎</span>
+                            Mentorship and Coaching
+                        </li>
+                        <li>
+                            <span class="interest-icon">💎</span>
+                            Multiplier Mindset
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Education -->
+                <div class="section">
+                    <div class="section-title">EDUCATION</div>
+                    <div class="education-item">
+                        <h3>Bachelor's Degree, Computer Science</h3>
+                        <div class="company"><a href="#">Boise State University</a></div>
+                        <div class="job-meta">
+                            <span>📅 08/2017 - 05/2021</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

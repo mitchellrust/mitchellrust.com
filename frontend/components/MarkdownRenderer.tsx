@@ -104,6 +104,23 @@ export default function MarkdownRenderer({ markdown }: MarkdownRendererProps) {
           border-color: var(--border);
           margin: 2rem 0;
         }
+
+        /* Allow inline code to wrap and prevent horizontal overflow */
+        .markdown-content code,
+        .markdown-content kbd,
+        .markdown-content samp,
+        .markdown-content var {
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+        }
+
+        /* Keep fenced/block code blocks scrollable and unwrapped */
+        .markdown-content pre,
+        .markdown-content pre code {
+          white-space: pre;
+          overflow: auto;
+        }
       `}</style>
     </div>
   );

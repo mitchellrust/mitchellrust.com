@@ -16,7 +16,8 @@ page for me.
 - Featured projects from GitHub (tagged with "featured" topic)
 - All projects page with search functionality
 - Project detail pages with README rendering
-- About page with skills and contact information
+- About page with skills and contact information, and responsive
+resume view
 - Fully responsive design
 - Dark theme, as all things should be
 
@@ -168,7 +169,7 @@ Site will be available at: `https://your-site.vercel.app`
     ├── lib/
     │   ├── api.ts         # API client
     │   └── types.ts       # TypeScript types
-    ├── public/            # Static assets
+    ├── public/            # Static assets (images, resume HTML)
     ├── package.json
     ├── tailwind.config.ts
     └── tsconfig.json

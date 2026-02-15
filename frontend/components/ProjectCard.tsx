@@ -1,13 +1,22 @@
+'use client';
+
 import Link from 'next/link';
 import { GitHubRepo } from '@/lib/types';
+import { useLoading } from './LoadingProvider';
 
 interface ProjectCardProps {
   repo: GitHubRepo;
 }
 
 export default function ProjectCard({ repo }: ProjectCardProps) {
+  const { setLoading } = useLoading();
+
+  const handleClick = () => {
+    setLoading(true);
+  };
+
   return (
-    <Link href={`/projects/${repo.name}`}>
+    <Link href={`/projects/${repo.name}`} onClick={handleClick}>
       <div className="card rounded-lg p-6 h-full flex flex-col">
         <div className="flex items-start justify-between mb-3">
           <h3 className="text-xl font-semibold hover:text-[var(--accent)] transition-colors">

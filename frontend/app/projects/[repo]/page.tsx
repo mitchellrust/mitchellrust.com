@@ -2,6 +2,7 @@ import { getRepo, getReadme } from '@/lib/api';
 import MarkdownRenderer from '@/components/MarkdownRenderer';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import ClearLoaderOnMount from '@/components/ClearLoaderOnMount';
 
 interface ProjectPageProps {
   params: Promise<{
@@ -32,6 +33,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <div className="min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+      <ClearLoaderOnMount />
       <div className="max-w-5xl mx-auto">
         <Link
           href="/projects"

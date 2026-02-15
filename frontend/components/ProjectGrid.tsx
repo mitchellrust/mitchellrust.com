@@ -16,7 +16,9 @@ export default function ProjectGrid({ repos }: ProjectGridProps) {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {repos.map((repo) => (
+      {repos
+        .toSorted((a, b) => new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime())
+        .map((repo) => (
         <ProjectCard key={repo.full_name} repo={repo} />
       ))}
     </div>

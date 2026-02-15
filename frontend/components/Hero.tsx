@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
-export default function Hero() {
+export default function Hero(
+  { scrollTargetId }: { scrollTargetId: string }
+) {
   const heroRef = useRef<HTMLDivElement>(null);
   const [offsetY, setOffsetY] = useState(0);
 
@@ -17,6 +19,11 @@ export default function Hero() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const scrollToTarget = () => {
+    const target = document.getElementById(scrollTargetId);
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
     <div ref={heroRef} className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -70,7 +77,11 @@ export default function Hero() {
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+      <button
+        onClick={scrollToTarget}
+        aria-label="Scroll to next page section"
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2 focus:ring-offset-[#0a0a0a] rounded-lg p-2 hover:text-[var(--accent)] transition-colors"
+      >
         <svg
           className="w-6 h-6 text-gray-400"
           fill="none"
@@ -82,7 +93,7 @@ export default function Hero() {
         >
           <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
         </svg>
-      </div>
+      </button>
 
       <style jsx>{`
         @keyframes fade-in {

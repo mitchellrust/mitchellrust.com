@@ -4,6 +4,9 @@ import { getFeaturedRepos } from '@/lib/api';
 import { GitHubRepo } from '@/lib/types';
 import Link from 'next/link';
 
+const FEATURED_PROJECTS_ELEMENT_ID: string = 'featured-projects';
+const WORK_TOGETHER_ELEMENT_ID: string = 'work-together';
+
 export default async function Home() {
   let featuredRepos: GitHubRepo[];
   
@@ -16,10 +19,10 @@ export default async function Home() {
 
   return (
     <>
-      <Hero />
+      <Hero scrollTargetId={featuredRepos.length > 0 ? FEATURED_PROJECTS_ELEMENT_ID : WORK_TOGETHER_ELEMENT_ID} />
       
       {featuredRepos.length > 0 && (
-        <section className="py-20 px-4 sm:px-6 lg:px-8">
+        <section id={FEATURED_PROJECTS_ELEMENT_ID} className="py-20 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
             <div className="flex items-center justify-between mb-12">
               <div>
@@ -35,7 +38,11 @@ export default async function Home() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {featuredRepos.slice(0, 6).map((repo) => (
+              {featuredRepos
+                .filter(repo => !repo.archived && repo.stargazers_count > 0)
+                .toSorted((a, b) => new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime())
+                .slice(0, 6)
+                .map((repo) => (
                 <ProjectCard key={repo.full_name} repo={repo} />
               ))}
             </div>
@@ -43,7 +50,7 @@ export default async function Home() {
         </section>
       )}
 
-      <section className="py-20 px-4 sm:px-6 lg:px-8 glass">
+      <section id={WORK_TOGETHER_ELEMENT_ID} className="py-20 px-4 sm:px-6 lg:px-8 glass">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl font-bold mb-6">Let's Work Together</h2>
           <p className="text-gray-400 text-lg mb-8">

@@ -22,7 +22,8 @@ export default function ProjectCard({ repo }: ProjectCardProps) {
           <h3 className="text-xl font-semibold hover:text-[var(--accent)] transition-colors">
             {repo.name}
           </h3>
-          {repo.stargazers_count > 0 && (
+          {/* Checking for > 1 stargazers because I star repos to get them to show up on the site */}
+          {repo.stargazers_count > 1 && (
             <div className="flex items-center text-sm text-gray-400">
               <svg
                 className="w-4 h-4 mr-1"

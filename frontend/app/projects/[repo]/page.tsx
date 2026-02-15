@@ -74,7 +74,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 {topic}
               </span>
             ))}
-            {repoData.stargazers_count > 0 && (
+            {/* Checking for > 1 stargazers because I star repos to get them to show up on the site */}
+            {repoData.stargazers_count > 1 && (
               <span className="px-4 py-2 glass rounded-full text-sm font-medium flex items-center">
                 <svg
                   className="w-4 h-4 mr-1.5"

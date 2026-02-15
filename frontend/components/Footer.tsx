@@ -17,6 +17,14 @@ export default function Footer() {
               GitHub
             </a>
             <a
+              href="https://www.linkedin.com/in/mitchellrust"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-400 hover:text-[var(--accent)] transition-colors"
+            >
+              LinkedIn
+            </a>
+            <a
               href="mailto:mitchellrust@gmail.com"
               className="text-gray-400 hover:text-[var(--accent)] transition-colors"
             >

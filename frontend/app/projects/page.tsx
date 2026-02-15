@@ -22,7 +22,9 @@ export default function ProjectsPage() {
           throw new Error('Failed to fetch repositories');
         }
 
-        const data = await response.json();
+        const data = (await response.json() as GitHubRepo[])
+          .filter(repo => !repo.archived && repo.stargazers_count > 0);
+          
         setRepos(data);
         setFilteredRepos(data);
       } catch (err) {
@@ -91,7 +93,7 @@ export default function ProjectsPage() {
 
         {error && (
           <div className="text-center py-12">
-            <p className="text-red-400 text-lg">{error}</p>
+            <p className="text-red-400 text-lg">Oops! Something went wrong. You can check out my projects on <a href="https://github.com/mitchellrust" className="text-[var(--accent)] hover:text-[var(--accent-hover)]">GitHub</a>.</p>
           </div>
         )}
 

@@ -9,6 +9,8 @@ export interface GitHubRepo {
   stargazers_count: number;
   fork: boolean;
   default_branch: string;
+  pushed_at: string;
+  archived: boolean;
   owner: {
     login: string;
   };

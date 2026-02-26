@@ -184,22 +184,17 @@
             white-space: nowrap;
         }
 
-        .interests-list {
-            list-style: none;
+
+        .projects-list {
+            list-style-type: disc;
+            margin-left: 15px;
         }
 
-        .interests-list li {
-            padding: 8px 0;
+        .projects-list li {
+            padding: 4px 0;
             font-size: 13px;
             color: #333;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .interest-icon {
-            color: #2196F3;
-            font-size: 16px;
+            margin-bottom: 7px;
         }
 
         @media (max-width: 768px) {
@@ -362,13 +357,9 @@
                 gap: 6px;
             }
 
-            .interests-list li {
-                padding: 6px 0;
+            .projects-list li {
+                padding: 2px 0;
                 font-size: 11.5px;
-            }
-
-            .interest-icon {
-                font-size: 14px;
             }
 
             /* Ensure links show properly in PDF */
@@ -388,7 +379,7 @@
         <!-- Header -->
         <div class="header">
             <div class="header-left">
-                <h1>MITCHELL RUST</h1>
+                <h1>Mitchell Rust</h1>
                 <div class="subtitle">Senior Software Engineer at Simplot Company</div>
                 <div class="contact-info">
                     <span>📞 (208) 610-6067</span>
@@ -397,8 +388,8 @@
                 </div>
                 <div class="contact-info">
                     <a href="https://www.linkedin.com/in/mitchellrust" target="_blank">🔗 linkedin.com/in/mitchellrust</a>
-                    <a href="https://mitchellrust.com" target="_blank">💻 mitchellrust.com</a>
-                    <a href="https://github.com/mitchellrust" target="_blank">💻 github.com/mitchellrust</a>
+                    <a href="https://mitchellrust.com" target="_blank">🔗 mitchellrust.com</a>
+                    <a href="https://github.com/mitchellrust" target="_blank">🔗 github.com/mitchellrust</a>
                 </div>
             </div>
             <div class="profile-photo">
@@ -416,16 +407,18 @@
 
                     <!-- Job 1 -->
                     <div class="job-description">
-                        <div class="job-title">Senior Software Engineer, Platform Architecture</div>
+                        <div class="job-title">Platform Architect</div>
                         <div class="company-container">
-                            <div class="company"><a href="#">Simplot Company</a></div>
+                            <div class="company">
+                                <a href="#">Simplot Company</a>
+                                <span>- Boise, ID</span>
+                            </div>
                             <div class="job-meta">
-                                <span>📅 01/2026 - Present</span>
-                                <span>📍 Boise, ID</span>
+                                <span>01/2026 - Present</span>
                             </div>
                         </div>
                         <ul>
-                            <li>Establishing enterprise-level <strong>architecture</strong> and <strong>system design</strong> for central data integration, modeling, and data pipeline tools, integrating with <strong>Azure Databricks</strong> lakehouse for <strong>AI and machine learning workloads</strong>, feeding enterprise analytics that impact the bottom line.</li>
+                            <li>Establishing enterprise-level <strong>architecture</strong> and <strong>system design</strong> for data integration, modeling, and data pipeline tools, integrating with <strong>Azure Databricks Lakehouse</strong> for <strong>AI and machine learning workloads</strong>, supplying enterprise analytics that impact the bottom line.</li>
                         </ul>
                     </div>
 
@@ -433,10 +426,12 @@
                     <div class="job-description">
                         <div class="job-title">Software Engineering Technical Manager</div>
                         <div class="company-container">
-                            <div class="company"><a href="#">Simplot Company</a></div>
+                            <div class="company">
+                                <a href="#">Simplot Company</a>
+                                <span>- Boise, ID</span>
+                            </div>
                             <div class="job-meta">
-                                <span>📅 05/2024 - 01/2026 (1 yr 8 mos)</span>
-                                <span>📍 Boise, ID</span>
+                                <span>05/2024 - 01/2026 (1 yr 8 mos)</span>
                             </div>
                         </div>
                         <ul>
@@ -449,22 +444,24 @@
 
                     <!-- Job 3 -->
                     <div class="job-description">
-                        <div class="job-title">Software Engineer III</div>
+                        <div class="job-title">Senior Software Engineer</div>
                         <div class="company-container">
-                            <div class="company"><a href="#">Simplot Company</a></div>
+                            <div class="company">
+                                <a href="#">Simplot Company</a>
+                                <span>- Boise, ID</span>
+                            </div>
                             <div class="job-meta">
-                                <span>📅 06/2022 - 05/2024 (1 yr 11 mos)</span>
-                                <span>📍 Boise, ID</span>
+                                <span>06/2022 - 05/2024 (1 yr 11 mos)</span>
                             </div>
                         </div>
                         <ul>
-                            <li>Owned end-to-end delivery and support of <strong>over 20 microservice applications</strong> to bring <strong>RESTful HTTP</strong> and <strong>event-driven</strong> capabilities to in-house and vendor applications, heavily leveraging <strong>serverless functions</strong> and <strong>relational databases</strong> for <strong>scalability and performance</strong> among <strong>distributed systems</strong>.</li>
+                            <li>Owned end-to-end delivery and support of <strong>over 20 microservice applications</strong> implementing <strong>RESTful HTTP</strong> and <strong>event-driven</strong> capabilities, heavily leveraging <strong>serverless functions</strong> and <strong>relational databases</strong> for <strong>scalability and performance</strong> among <strong>distributed systems</strong>.</li>
                             <li>Led the design and delivery of multiple enterprise-scale integration projects, including a successful Central Finance implementation handling <strong>millions of transactions daily</strong> across <strong>9 different financial systems</strong>, to consolidate financial reporting and analytics.</li>
-                            <li>Led <strong>data modeling</strong> and <strong>RESTful resource design</strong> to <strong>decouple applications</strong> and ensure consistent presentation of data, no matter what may be changing under the hood.</li>
-                            <li>Performed deep analysis of application metrics to identify performance bottlenecks and find measurable cost savings of <strong>$1,000's per month</strong>.</li>
+                            <li>Led <strong>data modeling</strong> and <strong>RESTful resource design</strong> to <strong>decouple applications</strong> and ensure consistent presentation of data.</li>
+                            <li>Performed analysis of application metrics to identify performance bottlenecks and find measurable cost savings of <strong>$1,000's per month</strong>.</li>
                             <li>Contributed to <strong>debtless Everything-As-Code</strong> for <strong>Microsoft Azure</strong> and <strong>OpenShift</strong> platforms, leveraging <strong>Terraform for IAC</strong>.</li>
-                            <li>Served as a technical consultant across IT, guiding best practices around <strong>cloud architecture</strong>, scalable design standards, actionable <strong>monitoring and alerting</strong>, and durable processing of high value data.</li>
-                            <li>Participated in <strong>on-call support</strong>, rapidly ramping on unfamiliar systems to diagnose and resolve production issues quickly, and facilitated <strong>blameless post-mortems</strong> to establish remediation paths and alleviate future issues, all while <strong>mentoring peer engineers</strong>.</li>
+                            <li>Served as a technical consultant across the greater IT org, guiding best practices around <strong>cloud architecture</strong>, scalable design standards, actionable <strong>monitoring and alerting</strong>, and durable processing of high value data.</li>
+                            <li>Participated in <strong>on-call support</strong>, rapidly ramping up on unfamiliar systems to diagnose and resolve production issues quickly. Facilitated <strong>blameless post-mortems</strong> to establish remediation paths and alleviate future issues, all while <strong>mentoring peer engineers</strong>.</li>
                         </ul>
                     </div>
 
@@ -472,17 +469,19 @@
                     <div class="job-description">
                         <div class="job-title">Software Engineer II</div>
                         <div class="company-container">
-                            <div class="company"><a href="#">Simplot Company</a></div>
+                            <div class="company">
+                                <a href="#">Simplot Company</a>
+                                <span>- Boise, ID</span>
+                            </div>
                             <div class="job-meta">
-                                <span>📅 04/2021 - 06/2022 (1 yr 2 mos)</span>
-                                <span>📍 Boise, ID</span>
+                                <span>04/2021 - 06/2022 (1 yr 2 mos)</span>
                             </div>
                         </div>
                         <ul>
                             <li>Developed a <strong>centralized integration service</strong> to streamline access to normalized ERP data for key business objects such as customers, invoices, and other master and transactional data.</li>
-                            <li>Built core <strong>HTTP APIs</strong> and leveraged <strong>Azure Event Hub</strong> and <strong>Service Bus</strong> queues to integrate data across systems in a variety of ways.</li>
+                            <li>Built <strong>HTTP service APIs</strong> and leveraged <strong>Azure Event Hub</strong> and <strong>Service Bus</strong> queues to integrate data across systems in a variety of ways.</li>
                             <li>Integrated <strong>serverless functions</strong> with on-premise databases to automate workflows that made new data available in realtime as it was changing.</li>
-                            <li><strong>Collaborated with cross-functional teams</strong> to enhance data accessibility and improve operational efficiency, understanding key pain points of legacy flat-file drops and what functionality they wanted to see.</li>
+                            <li><strong>Collaborated with cross-functional teams</strong> to enhance data accessibility and improve operational efficiency, understanding key pain points of legacy flat-file drops and what functionality our customers wanted to see.</li>
                         </ul>
                     </div>
                 </div>
@@ -494,7 +493,7 @@
                 <div class="section">
                     <div class="section-title">SUMMARY</div>
                     <p class="summary-text">
-                        Seasoned software engineer always looking to learn, with <strong>5 years experience</strong> building <strong>cloud-native, event-driven distributed systems</strong> on the Azure platform. Strong background in enterprise integrations, system design, and <strong>extreme ownership of work end-to-end</strong>. Experienced technical leader with a passion for resilient backend systems, and inspiring frontend design.
+                        Software engineer with <strong>5 years experience</strong> building <strong>cloud-native, event-driven distributed systems</strong> on the Azure platform. Strong background in enterprise integrations, system design, and <strong> ownership of work end-to-end</strong>. Experienced technical leader with a passion for resilient backend systems and inspiring frontend design.
                     </p>
                 </div>
 
@@ -505,43 +504,29 @@
                         <span class="skill-tag">TypeScript</span>
                         <span class="skill-tag">Node.js</span>
                         <span class="skill-tag">React</span>
+                        <span class="skill-tag">Next.js</span>
                         <span class="skill-tag">Docker</span>
-                        <span class="skill-tag">PostgreSQL</span>
                         <span class="skill-tag">Python</span>
+                        <span class="skill-tag">PostgreSQL</span>
                         <span class="skill-tag">Terraform IAC</span>
+                        <span class="skill-tag">CI/CD</span>
                         <span class="skill-tag">Azure / Cloud-Native</span>
                         <span class="skill-tag">Git</span>
-                        <span class="skill-tag">CI/CD</span>
-                        <span class="skill-tag">C#</span>
-                        <span class="skill-tag">.NET</span>
+                        <span class="skill-tag">RESTful Design</span>
+                        <span class="skill-tag">Event-Driven Systems</span>
+                        <span class="skill-tag">C# .NET</span>
                         <span class="skill-tag">Agile</span>
                     </div>
                 </div>
 
-                <!-- Interests -->
+                <!-- Projects -->
                 <div class="section">
-                    <div class="section-title">INTERESTS</div>
-                    <ul class="interests-list">
-                        <li>
-                            <span class="interest-icon">💎</span>
-                            Continuous Learning
-                        </li>
-                        <li>
-                            <span class="interest-icon">💎</span>
-                            AI-Enabled Development
-                        </li>
-                        <li>
-                            <span class="interest-icon">💎</span>
-                            Exploring New Technologies
-                        </li>
-                        <li>
-                            <span class="interest-icon">💎</span>
-                            Mentorship and Coaching
-                        </li>
-                        <li>
-                            <span class="interest-icon">💎</span>
-                            Multiplier Mindset
-                        </li>
+                    <div class="section-title">Recent GitHub Projects</div>
+                    <ul class="projects-list">
+                        <li>Multi-Tenant Club Management Platform</li>
+                        <li>RAG-Based NCAA Transfers Search Engine</li>
+                        <li>Booking Website for Group and Private Lessons</li>
+                        <li>SPA Fitness Tracking App with Customizable Workouts</li>
                     </ul>
                 </div>
 
@@ -552,7 +537,7 @@
                         <h3>Bachelor's Degree, Computer Science</h3>
                         <div class="company"><a href="#">Boise State University</a></div>
                         <div class="job-meta">
-                            <span>📅 08/2017 - 05/2021</span>
+                            <span>08/2017 - 05/2021</span>
                         </div>
                     </div>
                 </div>
